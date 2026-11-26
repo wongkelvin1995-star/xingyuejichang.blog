@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../../components/WorldBackdrop.astro';
+---
+
+<BaseLayout
+  title="机场购买指南｜新手下单前必看流程、周期选择与避坑清单 - 星月机场"
+  description="完整机场购买指南：从需求评估、月付试错、优惠码核验、付款周期选择到购后首周实测，帮助新手安全购买合适机场。"
+  canonical="https://xingyuejichang.blog/guides/buying/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场购买指南', url: '/guides/buying/' },
+  ]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="final-chapter" />
+    <div class="container reading-container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
+      <div class="chapter-header" style="margin-bottom: 0;">
+        <span class="chapter-eyebrow">Final Chapter · 新手与购买中心</span>
+        <h1>2027 机场购买指南：从选型到实测全流程</h1>
+      </div>
+
+      <article class="astral-panel prose" style="padding: 28px;">
+        <h2>第一步：评估真实流量与设备数量</h2>
+        <p>
+          文字办公与 AI 对话用户每月 50–150GB 即可；经常观看 4K 视频建议 300GB 起步。同时统计手机、电脑、平板是否会在不同网络下同时在线，核对服务商的并发限制。
+        </p>
+
+        <h2>第二步：首单坚持月付，拒绝盲目年付</h2>
+        <p>
+          无论宣传多吸引人，首次接触某家机场都应优先购买 1 个月周期，在本地宽带与移动网络下实测晚高峰一周以上。
+        </p>
+
+        <h2>第三步：核对优惠码与倍率条款</h2>
+        <p>
+          下单前使用 <a href="/tools/calculator/">StarMoon 性价比计算器</a> 确认折后每 GB 真实单价，并查看是否支持通用订阅与工单售后。
+        </p>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+          <a href="/articles/twelve-checks-before-buying/" class="btn-astral" style="min-height: 38px;">购买前必确认的 12 项信息</a>
+          <a href="/tools/selector/" class="btn-silver" style="min-height: 38px;">启动智能选购助手</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

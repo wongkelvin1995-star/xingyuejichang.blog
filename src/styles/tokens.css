@@ -1,0 +1,47 @@
+:root {
+  /* Core StarMoon REBIRTH Palette */
+  --bg-eternal-night: #05070D;
+  --bg-obsidian: #101727;
+  --bg-abyss: #243E65;
+  --accent-astral: #42B9FF;
+  --silver-moon: #C6CDD8;
+  --shadow-purple: #51466E;
+  --text-starlight: #F1F4F9;
+
+  /* Derived Semantic Tokens */
+  --text-primary: #F1F4F9;
+  --text-secondary: #C6CDD8;
+  --text-muted: #8E9BB0;
+  --surface-glass: rgba(16, 23, 39, 0.74);
+  --surface-glass-strong: rgba(10, 15, 28, 0.9);
+  --surface-card: rgba(16, 23, 39, 0.85);
+  --border-metallic: rgba(198, 205, 216, 0.2);
+  --border-metallic-hover: rgba(66, 185, 255, 0.55);
+  --glow-astral-soft: 0 0 24px rgba(66, 185, 255, 0.16);
+  --glow-astral-ring: 0 0 0 1px rgba(66, 185, 255, 0.45), 0 8px 32px rgba(5, 7, 13, 0.65);
+
+  /* Typography */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Noto Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --reading-max: 780px;
+  --header-height: 70px;
+  --mobile-nav-height: 64px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  /* Transitions */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-reading-mode="true"] {
+  --bg-eternal-night: #0A0E17;
+  --surface-glass: rgba(16, 23, 39, 0.94);
+  --surface-card: rgba(16, 23, 39, 0.96);
+  --text-primary: #F5F7FA;
+  --text-secondary: #D4DBE5;
+}

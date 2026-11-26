@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import FavoriteButton from '../../components/tools/FavoriteButton.tsx';
+import { ARTICLES, getArticleBySlug } from '../../data/articles';
+import { AIRPORTS } from '../../data/airports';
+import { SITE_CONFIG } from '../../data/site';
+
+export function getStaticPaths() {
+  return ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const relatedArticles = article.relatedSlugs
+  .map((s) => getArticleBySlug(s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.metaDescription,
+  datePublished: article.publishedAt,
+  dateModified: article.updatedAt,
+  author: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.author.name,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.nameZh,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_CONFIG.url}/favicon.svg`,
+    },
+  },
+  image: `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`,
+  mainEntityOfPage: `${SITE_CONFIG.url}/articles/${article.slug}/`,
+};
+---
+
+<BaseLayout
+  title={article.metaTitle}
+  description={article.metaDescription}
+  canonical={`https://xingyuejichang.blog/articles/${article.slug}/`}
+  ogType="article"
+  publishedTime={article.publishedAt}
+  modifiedTime={article.updatedAt}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '测评与专题中心', url: '/reviews/' },
+    { name: article.title, url: `/articles/${article.slug}/` },
+  ]}
+  extraJsonLd={articleJsonLd}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="chapter-4" />
+    <div class="container reading-container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
+      <article class="astral-panel prose" style="padding: 28px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+          <span class="badge badge-astral">专题 #{String(article.order).padStart(2, '0')} · {article.category}</span>
+          <FavoriteButton
+            client:load
+            type="article"
+            slug={article.slug}
+            title={article.title}
+            url={`/articles/${article.slug}/`}
+          />
+        </div>
+
+        <h1>{article.title}</h1>
+        <div style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px;">
+          作者：{SITE_CONFIG.author.name} · 发布日期：{article.publishedAt} · 最近核验：{article.updatedAt}
+        </div>
+
+        <img
+          src="/images/og-cover.jpg"
+          alt={`${article.title} - 星月机场原创专题封面`}
+          width="1200"
+          height="675"
+          loading="lazy"
+          style="border-radius: 10px; margin-bottom: 18px; border: 1px solid var(--border-metallic);"
+        />
+
+        <div style="padding: 16px; border-radius: 8px; background: rgba(5,7,13,0.62); border: 1px solid rgba(66,185,255,0.28); margin-bottom: 18px;">
+          <strong style="color: #8FD6FF;">内容摘要：</strong>
+          <p style="margin: 6px 0 0;">{article.summary}</p>
+        </div>
+
+        <div style="padding: 14px 16px; border-radius: 8px; background: rgba(16,23,39,0.65); border: 1px solid rgba(198,205,216,0.16); margin-bottom: 22px;">
+          <strong style="color: #F1F4F9;">文章目录</strong>
+          <ul style="margin: 8px 0 0; padding-left: 18px;">
+            {article.toc.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+
+        {article.sections.map((sec) => (
+          <section style="margin-top: 22px;">
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+          </section>
+        ))}
+
+        <hr style="border: 0; border-top: 1px solid rgba(198,205,216,0.16); margin-block: 24px;" />
+
+        <h2>分析依据与资料来源</h2>
+        <p>{article.rationale}</p>
+        <ul>
+          {article.sources.map((s) => <li>{s}</li>)}
+        </ul>
+
+        {article.faqs.length > 0 && (
+          <section style="margin-top: 22px;">
+            <h2>本文常见问题</h2>
+            {article.faqs.map((f) => (
+              <div style="margin-bottom: 12px;">
+                <strong style="color: #F1F4F9;">Q：{f.q}</strong>
+                <p style="margin-top: 4px;">A：{f.a}</p>
+              </div>
+            ))}
+          </section>
+        )}
+
+        <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(198,205,216,0.16); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.86rem;">
+          <a href="/airports/">进入全部 18 家品牌档案库 →</a>
+          <a href="/contact/">发现资料误差？提交内容纠错 →</a>
+        </div>
+      </article>
+
+      {relatedArticles.length > 0 && (
+        <div class="astral-panel" style="padding: 22px;">
+          <h2 style="font-size: 1.15rem; margin-bottom: 10px;">相关文章推荐</h2>
+          <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
+            {relatedArticles.map((r) => (
+              <li><a href={`/articles/${r.slug}/`}>{r.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div class="astral-panel" style="padding: 22px;">
+        <h2 style="font-size: 1.15rem; margin-bottom: 10px;">部分已建档品牌快速入口</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          {AIRPORTS.slice(0, 6).map((b) => (
+            <a href={`/airports/${b.slug}/`} class="badge">{b.nameZh}</a>
+          ))}
+          <a href="/airports/" class="badge badge-astral">查看全部 {AIRPORTS.length} 家 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

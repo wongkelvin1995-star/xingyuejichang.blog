@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import SiteSearch, { type SearchDoc } from '../../components/tools/SiteSearch.tsx';
+import { AIRPORTS } from '../../data/airports';
+import { ARTICLES } from '../../data/articles';
+import { RECOMMEND_TOPICS } from '../../data/recommendPages';
+
+const searchDocs: SearchDoc[] = [
+  ...AIRPORTS.map((b) => ({
+    id: `brand-${b.slug}`,
+    category: '品牌档案' as const,
+    title: `${b.nameZh}（${b.nameEn}）`,
+    subtitle: `别名：${b.shortAliases.join(' / ')} · 核验日期：${b.verifiedDate}`,
+    url: `/airports/${b.slug}/`,
+    keywords: `${b.nameZh} ${b.nameEn} ${b.shortAliases.join(' ')} ${b.clients.join(' ')} ${b.promoCodes.map((p) => p.code).join(' ')}`,
+  })),
+  ...RECOMMEND_TOPICS.map((t) => ({
+    id: `topic-${t.slug}`,
+    category: '选购指南与工具' as const,
+    title: t.title,
+    subtitle: t.keyword,
+    url: `/recommend/${t.slug}/`,
+    keywords: `${t.keyword} ${t.criteria.join(' ')}`,
+  })),
+  {
+    id: 'tool-calculator',
+    category: '选购指南与工具',
+    title: 'StarMoon 性价比计算器',
+    subtitle: '折合月费、优惠折扣、每GB单价与流量倍率换算',
+    url: '/tools/calculator/',
+    keywords: '性价比计算器 每GB单价 倍率 折扣 月付 年付 一次性流量包',
+  },
+  {
+    id: 'tool-compare',
+    category: '选购指南与工具',
+    title: 'StarMoon 横向对比引擎',
+    subtitle: '支持2至4家机场价格、流量与政策对比',
+    url: '/compare/',
+    keywords: '套餐对比 横向比较 设备限制 客户端 Clash Shadowrocket',
+  },
+  {
+    id: 'tool-selector',
+    category: '选购指南与工具',
+    title: 'StarMoon 智能机场选购助手',
+    subtitle: '按预算、设备、流量与场景筛选',
+    url: '/tools/selector/',
+    keywords: '智能选购 筛选 预算 AI 流媒体 多设备',
+  },
+  ...ARTICLES.map((a) => ({
+    id: `article-${a.slug}`,
+    category: '专题文章' as const,
+    title: a.title,
+    subtitle: `${a.category} · ${a.publishedAt}`,
+    url: `/articles/${a.slug}/`,
+    keywords: `${a.category} ${a.summary} ${a.toc.join(' ')}`,
+  })),
+];
+---
+
+<BaseLayout
+  title="全站智能搜索 - 星月机场"
+  description="搜索星月机场收录的品牌档案、套餐关键词、客户端名称及原创专题文章。"
+  canonical="https://xingyuejichang.blog/search/"
+  noindex={true}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="chapter-2" />
+    <div class="container reading-container" style="position: relative; z-index: 2;">
+      <div class="chapter-header" style="margin-bottom: 18px;">
+        <span class="chapter-eyebrow">StarMoon Search</span>
+        <h1>全站智能搜索引擎</h1>
+      </div>
+      <SiteSearch client:load docs={searchDocs} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import { SITE_CONFIG } from '../../data/site';
+---
+
+<BaseLayout
+  title="联系与资料纠错 - 星月机场"
+  description="向星月机场编辑部提交机场套餐价格变动、优惠码失效通知或档案资料纠错。"
+  canonical="https://xingyuejichang.blog/contact/"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '联系与纠错', url: '/contact/' }]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="final-chapter" />
+    <div class="container reading-container" style="position: relative; z-index: 2;">
+      <article class="astral-panel prose" style="padding: 28px;">
+        <span class="badge badge-astral">Contact & Corrections</span>
+        <h1 style="margin-top: 10px;">联系星月编辑部与资料纠错</h1>
+        <p>
+          如果您发现本站收录的机场套餐价格、流量倍率、优惠码或服务政策已发生变更，欢迎通过以下方式提供可核验的官方来源截图或公告链接，我们将在核实后于“服务变更记录中心”同步修订。
+        </p>
+        <ul>
+          <li>联系邮箱：<a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a></li>
+          <li>纠错时请注明：品牌名称、变更项目、最新官方公开依据及发生日期。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

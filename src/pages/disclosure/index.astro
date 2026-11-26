@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+---
+
+<BaseLayout
+  title="推广关系说明（Disclosure） - 星月机场"
+  description="星月机场关于商业推广链接（AFF）与独立评测榜单严格区隔的透明披露说明。"
+  canonical="https://xingyuejichang.blog/disclosure/"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '推广关系说明', url: '/disclosure/' }]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="final-chapter" />
+    <div class="container reading-container" style="position: relative; z-index: 2;">
+      <article class="astral-panel prose" style="padding: 28px;">
+        <span class="badge badge-astral">Affiliate Disclosure</span>
+        <h1 style="margin-top: 10px;">推广关系说明</h1>
+        <p>
+          为维持星月机场（xingyuejichang.blog）的服务器运维与资料持续核验，部分已核验品牌档案中可能包含推广链接（AFF），此类链接在 HTML 中均规范标注 <code>rel="sponsored"</code> 属性，并在界面上清晰提示。
+        </p>
+        <p>
+          推广关系绝不决定或改写推荐榜单的评价权重。未导入真实资料、缺乏实测依据的品牌，无论是否存在商业合作，均不会在本站获得虚假评分。
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import { RECOMMEND_TOPICS } from '../../data/recommendPages';
+import { AIRPORTS } from '../../data/airports';
+
+export function getStaticPaths() {
+  return RECOMMEND_TOPICS.map((topic) => ({
+    params: { topic: topic.slug },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+---
+
+<BaseLayout
+  title={topic.metaTitle}
+  description={topic.metaDescription}
+  canonical={`https://xingyuejichang.blog/recommend/${topic.slug}/`}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: topic.keyword, url: `/recommend/${topic.slug}/` },
+  ]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="chapter-1" />
+    <div class="container reading-container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px;">
+      <div class="chapter-header" style="margin-bottom: 4px;">
+        <span class="chapter-eyebrow">{topic.eyebrow}</span>
+        <h1>{topic.title}</h1>
+      </div>
+
+      <article class="astral-panel prose" style="padding: 28px;">
+        <p style="font-size: 1.02rem; color: var(--text-starlight);">{topic.lead}</p>
+
+        <h2>核心评估维度</h2>
+        <ul>
+          {topic.criteria.map((c) => <li>{c}</li>)}
+        </ul>
+
+        {topic.sections.map((sec) => (
+          <section style="margin-top: 22px;">
+            <h2>{sec.heading}</h2>
+            <p>{sec.body}</p>
+          </section>
+        ))}
+
+        <h2>常见避坑提示</h2>
+        <ul>
+          {topic.avoidPitfalls.map((p) => <li>{p}</li>)}
+        </ul>
+      </article>
+
+      <div class="astral-panel" style="padding: 24px;">
+        <h2 style="font-size: 1.2rem; margin-bottom: 10px;">对应品牌档案与数据库状态</h2>
+        <p style="font-size: 0.9rem;">
+          当前数据库已收录 {AIRPORTS.length} 家初始品牌名录，待完整套餐与实测 MD 资料导入后，本专题将自动列出符合“{topic.keyword}”标准的已核验品牌。在此之前，您可浏览全部品牌档案或使用选购工具试算：
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+          {topic.relatedTools.map((t) => (
+            <a href={t.href} class="btn-astral" style={{ minHeight: '38px', fontSize: '0.86rem' }}>{t.label}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

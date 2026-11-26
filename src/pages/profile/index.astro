@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import ProfileCenter from '../../components/tools/ProfileCenter.tsx';
+import { ARTICLES } from '../../data/articles';
+
+const articleMetas = ARTICLES.map((a) => ({ slug: a.slug, title: a.title }));
+---
+
+<BaseLayout
+  title="个人中心（本地收藏与浏览记录） - 星月机场"
+  description="管理本地收藏的机场品牌、专题文章、套餐对比清单与阅读模式偏好。"
+  canonical="https://xingyuejichang.blog/profile/"
+  noindex={true}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="final-chapter" />
+    <div class="container reading-container" style="position: relative; z-index: 2;">
+      <ProfileCenter client:load articles={articleMetas} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+---
+
+<BaseLayout
+  title="星月机场独立推荐与评价标准（Methodology） - 星月机场"
+  description="公开透明的星月机场评价模型：稳定性证据25%、服务可靠性20%、套餐性价比20%、网络性能15%、客户端支持10%、售后透明度10%。"
+  canonical="https://xingyuejichang.blog/methodology/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '推荐评价标准', url: '/methodology/' },
+  ]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="chapter-1" />
+    <div class="container reading-container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
+      <div class="chapter-header" style="margin-bottom: 0;">
+        <span class="chapter-eyebrow">StarMoon Independent Standard</span>
+        <h1>星月机场独立推荐与评价标准</h1>
+      </div>
+
+      <article class="astral-panel prose" style="padding: 28px;">
+        <h2>一、六维量化权重模型</h2>
+        <ul>
+          <li><strong>稳定性证据（25%）：</strong>晚高峰丢包波动、多入口灾备调度与连续可用率记录。</li>
+          <li><strong>服务可靠性（20%）：</strong>运营历史可追溯性、定价合理性与协议/域名抗封阻维护能力。</li>
+          <li><strong>套餐性价比（20%）：</strong>折合月均价、节点倍率修正后的每 GB 有效成本与周期灵活性。</li>
+          <li><strong>网络性能（15%）：</strong>首包响应延迟（TTFB）、三网匹配度与持续吞吐表现。</li>
+          <li><strong>客户端与设备支持（10%）：</strong>对开源通用订阅生态（Clash/Mihomo/Shadowrocket）的兼容性。</li>
+          <li><strong>售后及政策透明度（10%）：</strong>设备限制、退款规则、流量重置日与公告的清晰程度。</li>
+        </ul>
+
+        <h2>二、五类信息来源严格区隔</h2>
+        <p>
+          我们在所有品牌档案与测评中严格区分：<strong>品牌官方宣传</strong>、<strong>官方公开资料核验</strong>、<strong>第三方公开记录</strong>、<strong>作者实际测试</strong>以及<strong>商业推广关系（AFF）</strong>。
+        </p>
+
+        <h2>三、无实测不打分原则</h2>
+        <p>
+          对于尚未导入完整套餐 MD 资料或缺乏实测数据的品牌，星月机场绝不强行生成综合评分，也不输出虚假的 AggregateRating 结构化数据。
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

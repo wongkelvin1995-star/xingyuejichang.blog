@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import { getDatabaseStats } from '../../data/airports';
+import { SITE_CONFIG } from '../../data/site';
+
+const stats = getDatabaseStats();
+
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: '关于星月机场｜2026 机场推荐、品牌资料与科学上网选购指南',
+  description:
+    '星月机场致力于为中文用户提供有来源、有参考价值的机场品牌资料、套餐价格分析、节点线路介绍及跨境网络工具选购指南，帮助不同需求的用户建立更加理性、清晰的选择标准。',
+  url: 'https://xingyuejichang.blog/about/',
+  inLanguage: 'zh-CN',
+  dateModified: SITE_CONFIG.lastUpdated,
+  mainEntity: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.nameZh,
+    alternateName: SITE_CONFIG.nameEn,
+    url: SITE_CONFIG.url,
+  },
+};
+---
+
+<BaseLayout
+  title="关于星月机场｜2026机场推荐、品牌资料与科学上网选购指南 - 星月机场"
+  description="星月机场（xingyuejichang.blog）致力于为中文用户提供有来源、有参考价值的机场品牌资料、套餐价格分析、节点线路介绍及跨境网络工具选购指南，坚持无实测不打分、无来源不定价、推广与榜单分离原则。"
+  canonical="https://xingyuejichang.blog/about/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '关于星月机场', url: '/about/' },
+  ]}
+  extraJsonLd={aboutJsonLd}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="final-chapter" />
+    <div class="container reading-container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
+      <header class="astral-panel" style="padding: 28px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <span class="badge badge-astral">About StarMoon REBIRTH MAX</span>
+          <span class="badge">资料核验日期：{stats.latestVerifiedDate}</span>
+        </div>
+        <h1 style="margin-bottom: 8px;">关于星月机场｜2026 机场推荐、品牌资料与科学上网选购指南</h1>
+        <p style="font-size: 0.92rem; color: var(--accent-astral); letter-spacing: 0.03em; margin-bottom: 12px;">
+          StarMoon REBIRTH — Airport Research &amp; Network Selection Guide
+        </p>
+        <p style="margin: 0; color: var(--text-starlight);">
+          星月机场致力于为中文用户提供有来源、有参考价值的机场品牌资料、套餐价格分析、节点线路介绍及跨境网络工具选购指南，帮助不同需求的用户建立更加理性、清晰的选择标准。
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;">
+          <a href="/airports/" class="btn-astral" style="min-height: 40px;">浏览 {stats.totalBrands} 家品牌档案</a>
+          <a href="/methodology/" class="btn-silver" style="min-height: 40px;">查看推荐评价标准</a>
+          <a href="/tools/calculator/" class="btn-silver" style="min-height: 40px;">使用性价比计算器</a>
+        </div>
+      </header>
+
+      <article class="astral-panel prose" style="padding: 28px;">
+        <section>
+          <h2>01｜认识星月机场</h2>
+          <p>
+            星月机场（<strong>xingyuejichang.blog</strong> · StarMoon REBIRTH）是一个面向简体中文用户的独立网络工具研究、机场品牌资料归档与综合选购指南博客。我们依托“永夜星辰守护者（VEYR ASTRAL）”与“星核精灵（NOVA）”的原创暗黑幻想世界观，将原本枯燥分散的节点订阅参数整理为结构化、易检索的知识体系。需要明确说明的是，星月机场本身<strong>并非</strong>直接运营服务器节点或售卖流量的机场服务商，也不代表任何第三方品牌官网；我们的角色是客观记录、整理信息与辅助用户决策。
+          </p>
+        </section>
+
+        <section>
+          <h2>02｜为什么建立星月机场</h2>
+          <p>
+            长期以来，中文网络环境中充斥着大量同质化的机场推广模板站：品牌数量动辄数十家、套餐周期与流量倍率规则复杂、相同标称流量的价格相差数倍，而许多站点只贴出返利链接与夸张的测速截图，既不标明价格采集日期，也对设备限制与售后条款避而不谈。星月机场的创立初衷，正是希望打破这种信息不透明的现状，让用户在下单前能够看清每一条资料的出处、核验时间与潜在限制，减少试错成本。
+          </p>
+        </section>
+
+        <section>
+          <h2>03｜我们的核心价值</h2>
+          <p>围绕真实选购痛点，星月机场构建了六大核心能力模块：</p>
+          <ul>
+            <li><strong>机场品牌资料整理：</strong>在 <a href="/airports/">品牌档案库</a> 中统一收录品牌名称、优惠码、推广入口、历史价格索引与证据性质。</li>
+            <li><strong>套餐价格对比：</strong>通过 <a href="/compare/">横向对比引擎</a> 与 <a href="/tools/calculator/">性价比计算器</a>，将不同周期与倍率折算为可比较的每 GB 真实成本。</li>
+            <li><strong>线路及节点资料分析：</strong>区分官方公开宣传与可验证记录，客观说明不同地区节点的适用场景。</li>
+            <li><strong>用户需求与套餐匹配：</strong>借助 <a href="/tools/selector/">智能选购助手</a>，按预算、设备与流量需求进行透明筛选。</li>
+            <li><strong>机场使用教程：</strong>在 <a href="/guides/subscription/">订阅指南</a> 与 <a href="/guides/buying/">购买指南</a> 中提供从客户端配置到规则分流的实操说明。</li>
+            <li><strong>购买风险与避坑建议：</strong>持续提醒长周期锁死、高倍率扣流与售后边界等常见问题。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>04｜机场品牌收录标准</h2>
+          <p>
+            每一家进入星月机场数据库的品牌，都必须按照统一的数据模型建档，涵盖品牌中英文名称、官方或推广注册入口、各周期套餐价格、流量重置日与节点倍率规则、覆盖地区、协议与客户端兼容性、同时在线设备上限、优惠码使用条件以及退款升级政策。对于当前仅导入《18家品牌资料总索引》而尚未补充独立详情 MD 文档的品牌，我们如实保留已核验字段，绝不为了填满表格而编造未获取的参数。
+          </p>
+        </section>
+
+        <section>
+          <h2>05｜机场套餐与价格分析</h2>
+          <p>
+            市面上常见的计费方式分为两类：一是按月付、季付、半年付或年付周期自动重置流量的订阅套餐；二是用完为止、不按月重置的一次性流量包。两者的成本核算逻辑完全不同，绝不能将一次性流量包简单除以十二个月来伪装成低价月费。同时，看似便宜的入门套餐如果搭配高倍率节点，实际可用流量会大幅缩水。用户应结合自身月均消耗速度与资金风险承受度理性选择，切忌盲目追求绝对低价。
+          </p>
+        </section>
+
+        <section>
+          <h2>06｜全球节点与线路资料</h2>
+          <p>
+            不同地区的节点各有侧重：香港、台湾与日本节点通常具备较低的物理距离延迟，适合日常网页浏览与即时通信；新加坡节点兼顾东南亚访问与部分海外平台兼容性；美国与欧洲节点则在跨区 AI 服务、学术站点与特定流媒体片库上更有优势；韩国节点常用于区域性游戏或特定业务。星月机场严格区分品牌方公开宣传的线路名称与实际核验记录，在缺乏真实测试数据的情况下，绝不捏造延迟毫秒数、下载速率、丢包率或底层专线类型。
+          </p>
+        </section>
+
+        <section>
+          <h2>07｜不同用户的机场选择需求</h2>
+          <p>
+            没有一款套餐适合所有人：<strong>学生与轻度用户</strong>通常更看重月付灵活性与低门槛试错；<strong>新手用户</strong>需要清晰的图文导入指引与开箱即用的标准订阅；<strong>远程办公与开发用户</strong>优先关注晚高峰连接连续性与低抖动；<strong>影音流媒体用户</strong>需要关注 4K 持续吞吐与流量倍率成本；<strong>AI 工具用户</strong>则更在意出口地区合规性与 IP 纯净度；<strong>多设备及家庭软路由用户</strong>务必提前核对同时在线设备或并发 IP 限制。
+          </p>
+        </section>
+
+        <section>
+          <h2>08｜AI 工具与流媒体使用场景</h2>
+          <p>
+            许多用户选择跨境网络工具是为了顺畅使用 ChatGPT、Claude、Gemini 等 AI 生产力平台，或观看 YouTube、Netflix、Disney+ 等高清流媒体内容。需要注意的是，AI 平台对出口地区与共享 IP 风控较为敏感，流媒体平台也会动态检测原生与解锁 IP 状态。因此，在缺少持续实测证据的前提下，星月机场不会向用户保证任何特定机场能够永久、百分之百解锁所有平台。
+          </p>
+        </section>
+
+        <section>
+          <h2>09｜客户端与设备兼容性</h2>
+          <p>
+            当前主流桌面端与移动端生态已相当成熟：Windows、macOS 与 Linux 用户常用 Clash Verge Rev、Mihomo Party 或 v2rayN；Android 用户常用 Clash Meta for Android 与 v2rayNG；iOS 与 iPadOS 用户则多依赖 Shadowrocket、Stash 或 Surge 等客户端。不同品牌对标准通用订阅与自有定制客户端的支持程度存在差异，购买前应结合自身主力设备确认兼容性，避免下单后无法导入。
+          </p>
+        </section>
+
+        <section>
+          <h2>10｜资料真实性与评测原则</h2>
+          <p>
+            星月机场长期坚持三项编辑铁律：<strong>无实测不打分、无来源不定价、推广与榜单分离</strong>。所有历史价格均明确标注资料采集日期与来源索引，绝不把过往报价当作当日实时结算价；所有评价权重均公开在 <a href="/methodology/">推荐评价标准</a> 页面，不虚构任何测试结果、用户评价、访问人数或虚高销量。
+          </p>
+        </section>
+
+        <section>
+          <h2>11｜机场购买风险与避坑指南</h2>
+          <p>
+            机场属于高动态变化的网络服务行业，用户应充分认识潜在风险：远低于正常带宽成本的超低价年付套餐往往伴随重度超售或提前停服隐患；部分虚拟服务交付后不支持无理由退款；节点倍率调整或域名变更也时有发生。因此，我们强烈建议对初次接触的任何品牌均从月付起步，实测本地宽带与移动网络表现后再决定是否续费或升级长周期。
+          </p>
+        </section>
+
+        <section>
+          <h2>12｜独立编辑与商业透明度</h2>
+          <p>
+            为了保持内容可信度，星月机场在全站范围内明确区隔品牌公开资料、编辑部技术分析、真实环境测试以及商业推广信息。部分品牌档案中包含的推广返利链接（AFF）均会在 HTML 属性中规范标注 <code>rel="sponsored"</code>，并在 <a href="/disclosure/">推广关系说明</a> 中予以披露，绝不将商业合作包装成客观中立的实测排名结果。
+          </p>
+        </section>
+
+        <section>
+          <h2>13｜资料更新频率与纠错机制</h2>
+          <p>
+            价格调整、优惠码失效与客户端政策变更往往发生得很快。每当收到新的官方公告或独立档案补充时，我们都会同步更新对应品牌页与 <a href="/updates/">星月服务变更记录中心</a>，保留清晰的时间线。如果您发现任意条目与官网当前规则存在出入，欢迎通过 <a href="/contact/">联系与纠错页面</a> 提交核验线索。
+          </p>
+        </section>
+
+        <section>
+          <h2>14｜网站版权与原创视觉资产声明</h2>
+          <p>
+            本站界面中出现的永夜星辰守护者（VEYR ASTRAL）、星核精灵（NOVA）、星月徽章及背景视觉场景均为项目独立原创设计或程序化绘制，不使用任何受版权保护的第三方游戏角色模型、截图或音频，所有资产来源与授权状态均完整记录于项目根目录授权清单中。
+          </p>
+        </section>
+
+        <section>
+          <h2>15｜联系我们与未来规划</h2>
+          <p>
+            未来，星月机场将继续完善 18 家及以上品牌的独立详情档案导入，持续扩充面向中国大陆网络环境的实操科普文章（当前已发布 <a href="/reviews/">30 篇原创专题</a>），并不断优化智能选购与套餐对比工具的筛选精度。如有资料补充、内容纠错或合作咨询，欢迎随时与我们取得联系。
+          </p>
+        </section>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

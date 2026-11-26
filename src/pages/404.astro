@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorldBackdrop from '../components/WorldBackdrop.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) - 星月机场"
+  description="您访问的页面在星月档案馆中未找到，请返回首页或使用全站搜索。"
+  noindex={true}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="prologue" />
+    <div class="container reading-container" style="position: relative; z-index: 2; text-align: center; padding-block: 60px;">
+      <div class="astral-panel" style="padding: 36px;">
+        <span class="badge badge-astral">404 · 星轨偏离</span>
+        <h1 style="margin-top: 12px;">该页面在星月档案馆中不存在</h1>
+        <p>您访问的地址可能已调整或拼写有误。可通过以下入口继续探索：</p>
+        <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 20px;">
+          <a href="/" class="btn-astral">返回星月机场首页</a>
+          <a href="/airports/" class="btn-silver">全部品牌档案</a>
+          <a href="/search/" class="btn-silver">全站智能搜索</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

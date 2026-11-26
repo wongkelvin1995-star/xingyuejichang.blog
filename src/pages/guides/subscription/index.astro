@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../../components/WorldBackdrop.astro';
+---
+
+<BaseLayout
+  title="机场订阅知识指南｜订阅链接、分流规则、客户端与倍率详解 - 星月机场"
+  description="机场订阅推荐与入门知识中心：详解什么是机场订阅链接、Clash/Mihomo/Shadowrocket 客户端导入、Rule规则分流与节点流量倍率。"
+  canonical="https://xingyuejichang.blog/guides/subscription/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场订阅指南', url: '/guides/subscription/' },
+  ]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="final-chapter" />
+    <div class="container reading-container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
+      <div class="chapter-header" style="margin-bottom: 0;">
+        <span class="chapter-eyebrow">Chapter IV · 订阅知识中心</span>
+        <h1>机场订阅推荐与使用知识指南</h1>
+      </div>
+
+      <article class="astral-panel prose" style="padding: 28px;">
+        <h2>一、什么是机场订阅？</h2>
+        <p>
+          机场订阅是一段由服务商生成的远程配置链接（URL）。将其复制到兼容客户端后，客户端会自动拉取最新的服务器节点列表、端口、加密协议以及分流规则，免去手动逐条填写参数的繁琐。
+        </p>
+
+        <h2>二、主流兼容客户端生态</h2>
+        <ul>
+          <li><strong>Windows / macOS / Linux：</strong>Clash Verge Rev、Mihomo Party、v2rayN。</li>
+          <li><strong>iOS / iPadOS：</strong>Shadowrocket、Stash、Surge、Quantumult X（需使用非国区 Apple ID 在 App Store 获取）。</li>
+          <li><strong>Android：</strong>Clash Meta for Android、v2rayNG、Surfboard。</li>
+        </ul>
+
+        <h2>三、规则分流（Rule）与全局代理（Global）</h2>
+        <p>
+          日常使用建议始终保持在 <strong>Rule（规则分流）</strong> 模式：国内网站直连，海外网站经代理节点访问，既能避免国内应用变慢，又能节省宝贵的月度流量。
+        </p>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
+          <a href="/articles/subscription-vs-client/" class="btn-astral" style="min-height: 38px;">订阅与独立客户端对比</a>
+          <a href="/articles/traffic-multiplier-explained/" class="btn-silver" style="min-height: 38px;">节点流量倍率详解</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

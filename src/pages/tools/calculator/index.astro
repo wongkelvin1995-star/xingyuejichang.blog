@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../../components/WorldBackdrop.astro';
+import ValueCalculator from '../../../components/tools/ValueCalculator.tsx';
+---
+
+<BaseLayout
+  title="机场套餐性价比计算器｜每GB成本、优惠折扣与倍率换算 - 星月机场"
+  description="StarMoon Value Calculator 支持计算折合月费、年付实付、优惠码折扣、节点倍率后真实每GB流量单价，严格区分周期套餐与一次性流量包。"
+  canonical="https://xingyuejichang.blog/tools/calculator/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '性价比计算器', url: '/tools/calculator/' },
+  ]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="chapter-2" />
+    <div class="container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
+      <div class="chapter-header" style="margin-bottom: 0;">
+        <span class="chapter-eyebrow">Chapter II · 星核引擎</span>
+        <h1>StarMoon 套餐性价比计算器</h1>
+      </div>
+      <ValueCalculator client:load />
+    </div>
+  </section>
+</BaseLayout>

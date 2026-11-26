@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="moonGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F4F9"/>
+      <stop offset="55%" stop-color="#C6CDD8"/>
+      <stop offset="100%" stop-color="#42B9FF"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#42B9FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#05070D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#05070D"/>
+  <circle cx="32" cy="32" r="24" stroke="#243E65" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="32" cy="32" r="18" fill="url(#coreGlow)" opacity="0.35"/>
+  <path d="M38 14C28.059 14 20 22.059 20 32C20 41.941 28.059 50 38 50C32.477 47.238 28.6 40.238 28.6 32C28.6 23.762 32.477 16.762 38 14Z" fill="url(#moonGrad)"/>
+  <path d="M43 22L44.8 27.2L50 29L44.8 30.8L43 36L41.2 30.8L36 29L41.2 27.2L43 22Z" fill="#42B9FF"/>
+  <circle cx="43" cy="29" r="2" fill="#F1F4F9"/>
+</svg>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import CompareEngine from '../../components/tools/CompareEngine.tsx';
+---
+
+<BaseLayout
+  title="机场套餐横向对比引擎｜价格、流量、设备与政策比较 - 星月机场"
+  description="StarMoon Compare Engine 支持同时选择 2 至 4 家机场进行横向参数对比，涵盖价格周期、流量倍率、客户端兼容、设备限制与优惠码核验。"
+  canonical="https://xingyuejichang.blog/compare/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '套餐对比', url: '/compare/' },
+  ]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="chapter-2" />
+    <div class="container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
+      <div class="chapter-header" style="margin-bottom: 0;">
+        <span class="chapter-eyebrow">Chapter II · 星核引擎</span>
+        <h1>机场套餐横向对比引擎</h1>
+      </div>
+      <CompareEngine client:load />
+    </div>
+  </section>
+</BaseLayout>

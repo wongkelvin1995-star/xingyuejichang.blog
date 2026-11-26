@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import { UPDATE_RECORDS } from '../../data/updates';
+---
+
+<BaseLayout
+  title="最新机场情报与服务变更记录中心 - 星月机场"
+  description="StarMoon Update Center 记录机场套餐价格调整、优惠活动变化、客户端更新、服务公告及品牌资料核验历史，每条均标注日期与来源。"
+  canonical="https://xingyuejichang.blog/updates/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '最新情报', url: '/updates/' },
+  ]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="chapter-3" />
+    <div class="container reading-container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
+      <div class="chapter-header" style="margin-bottom: 0;">
+        <span class="chapter-eyebrow">StarMoon Update Center</span>
+        <h1>星月服务变更记录中心</h1>
+        <p>记录套餐调整、优惠变化、订阅政策与品牌资料核验轨迹，所有条目均标注真实日期与数据来源。</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        {UPDATE_RECORDS.map((u) => (
+          <article class="astral-panel" style="padding: 20px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px;">
+              <span class="badge badge-astral">{u.date}</span>
+              <span class="badge">{u.category}</span>
+            </div>
+            <h2 style="font-size: 1.15rem; margin-bottom: 6px;">{u.title}</h2>
+            <p style="font-size: 0.92rem; margin-bottom: 8px;">{u.summary}</p>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">信息来源：{u.source}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

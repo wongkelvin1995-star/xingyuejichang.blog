@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+---
+
+<BaseLayout
+  title="隐私政策（Privacy Policy） - 星月机场"
+  description="星月机场隐私政策：个人中心数据仅本地存储在浏览器 localStorage，不收集或上传用户个人敏感信息。"
+  canonical="https://xingyuejichang.blog/privacy/"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '隐私政策', url: '/privacy/' }]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="final-chapter" />
+    <div class="container reading-container" style="position: relative; z-index: 2;">
+      <article class="astral-panel prose" style="padding: 28px;">
+        <span class="badge badge-astral">Privacy Policy</span>
+        <h1 style="margin-top: 10px;">隐私政策</h1>
+        <p>
+          星月机场（xingyuejichang.blog）尊重访问者的隐私边界。本站个人中心第一阶段完全采用纯本地存储模式（<code>localStorage</code>）：您的品牌收藏、文章收藏、对比清单、搜索历史与阅读模式偏好仅保存在您自己的设备浏览器中，您可随时在 <a href="/profile/">个人中心</a> 一键清除全部本地数据。
+        </p>
+        <p>
+          本站不提供虚假的账户注册与登录功能，不主动收集用户姓名、手机号或支付凭证。
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

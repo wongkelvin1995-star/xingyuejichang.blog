@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import { ARTICLES } from '../../data/articles';
+---
+
+<BaseLayout
+  title="机场测评中心与原创专题库｜30篇深度选购与技术指南 - 星月机场"
+  description="星月机场测评中心收录 30 篇原创机场选购分析、稳定性判断、性价比计算、AI与流媒体适配及故障排查指南。"
+  canonical="https://xingyuejichang.blog/reviews/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '测评中心', url: '/reviews/' },
+  ]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="chapter-3" />
+    <div class="container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px;">
+      <div class="chapter-header" style="margin-bottom: 0;">
+        <span class="chapter-eyebrow">Chapter III · 星月档案馆</span>
+        <h1>原创机场深度测评与专题中心（{ARTICLES.length} 篇）</h1>
+        <p style="max-width: 720px;">
+          全部专题均为星月编辑部原创撰写，围绕真实选购决策、网络环境差异与成本核算展开，拒绝复制拼凑。
+        </p>
+      </div>
+
+      <div class="articles-grid">
+        {ARTICLES.map((art) => (
+          <a href={`/articles/${art.slug}/`} class="astral-panel astral-panel-hover" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+                <span class="badge badge-astral">#{String(art.order).padStart(2, '0')} · {art.category}</span>
+                <span style="font-size: 0.76rem; color: var(--text-muted);">{art.publishedAt}</span>
+              </div>
+              <h2 style="font-size: 1.12rem; color: #F1F4F9; margin-bottom: 6px;">{art.title}</h2>
+              <p style="font-size: 0.86rem; margin: 0;">{art.summary}</p>
+            </div>
+            <span style="font-size: 0.82rem; color: var(--accent-astral);">阅读全文 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 760px) {
+    .articles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

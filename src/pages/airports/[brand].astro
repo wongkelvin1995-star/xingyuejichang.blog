@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import FavoriteButton from '../../components/tools/FavoriteButton.tsx';
+import { AIRPORTS } from '../../data/airports';
+import { ARTICLES } from '../../data/articles';
+
+export function getStaticPaths() {
+  return AIRPORTS.map((brand) => ({
+    params: { brand: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const relatedArticles = ARTICLES.slice(0, 4);
+---
+
+<BaseLayout
+  title={`${brand.nameZh}（${brand.nameEn}）品牌档案、套餐与核验资料 - 星月机场`}
+  description={`${brand.nameZh}（${brand.nameEn}）档案页：查看资料核验状态、套餐结构、设备限制、优惠码核验记录与对比入口。`}
+  canonical={`https://xingyuejichang.blog/airports/${brand.slug}/`}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '全部机场品牌', url: '/airports/' },
+    { name: brand.nameZh, url: `/airports/${brand.slug}/` },
+  ]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="chapter-3" />
+    <div class="container reading-container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
+      <div class="astral-panel" style="padding: 26px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+          <div>
+            <span class="badge badge-astral">品牌档案 #{String(brand.order).padStart(2, '0')}</span>
+            <h1 style="margin-top: 10px; margin-bottom: 4px;">{brand.nameZh}（{brand.nameEn}）</h1>
+            <div style="font-size: 0.86rem; color: var(--text-muted);">
+              常见别名：{brand.shortAliases.join(' / ')} · 资料核验日期：{brand.verifiedDate}
+            </div>
+          </div>
+          <FavoriteButton
+            client:load
+            type="brand"
+            slug={brand.slug}
+            title={`${brand.nameZh}（${brand.nameEn}）`}
+            url={`/airports/${brand.slug}/`}
+          />
+        </div>
+
+        <p>{brand.intro}</p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
+          {brand.affUrl ? (
+            <a href={brand.affUrl} rel="sponsored noopener noreferrer" target="_blank" class="btn-astral">
+              前往 {brand.nameZh} 官网（推广链接）
+            </a>
+          ) : (
+            <span class="badge badge-warning" style="padding: 8px 12px;">
+              购买入口待补充（尚未导入官方 AFF 链接与套餐 MD 资料）
+            </span>
+          )}
+          <a href="/compare/" class="btn-silver" style="min-height: 40px;">加入横向对比</a>
+          <a href="/tools/calculator/" class="btn-silver" style="min-height: 40px;">性价比计算器</a>
+        </div>
+      </div>
+
+      <div class="astral-panel" style="padding: 24px;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 12px;">优惠码与历史价格索引</h2>
+        <div class="table-scroll">
+          <table class="astral-table">
+            <tbody>
+              <tr><th>原文优惠码</th><td><code style="color: #8FD6FF; font-size: 1rem;">{brand.promoCodes[0]?.code ?? '暂无'}</code></td></tr>
+              <tr><th>优惠证据性质</th><td>{brand.evidenceType}</td></tr>
+              <tr><th>历史价格记录数</th><td>{brand.historicalPriceRecordCount} 条（历史价格日期：{brand.historicalPriceDate}，非当日结算实证）</td></tr>
+              <tr><th>待导入详情档案</th><td>{brand.expectedArchiveFile}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="astral-panel" style="padding: 24px;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 12px;">套餐价格与规则表</h2>
+        {brand.plans.length > 0 ? (
+          <div class="table-scroll">
+            <table class="astral-table">
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>周期</th>
+                  <th>价格</th>
+                  <th>流量</th>
+                  <th>倍率说明</th>
+                  <th>核验日期</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.plans.map((p) => (
+                  <tr>
+                    <td>{p.name}</td>
+                    <td>{p.cycle}</td>
+                    <td>¥{p.priceCny}</td>
+                    <td>{p.trafficGb ? `${p.trafficGb} GB` : '待确认'}</td>
+                    <td>{p.multiplierNote ?? '1x'}</td>
+                    <td>{p.verifiedDate}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p style="margin: 0; font-size: 0.92rem;">
+            当前尚未导入 {brand.nameZh} 的官方套餐价目 MD 文件。星月机场严禁虚构套餐价格或伪造历史报价，待您提供对应 MD 资料后将在此自动渲染完整表格。
+          </p>
+        )}
+      </div>
+
+      <div class="astral-panel" style="padding: 24px;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 12px;">技术参数与服务政策核验</h2>
+        <div class="table-scroll">
+          <table class="astral-table">
+            <tbody>
+              <tr><th>流量重置与倍率</th><td>{brand.trafficPolicy ?? '待补充（待导入 MD 资料）'}</td></tr>
+              <tr><th>节点覆盖地区</th><td>{brand.regions.length > 0 ? brand.regions.join('、') : '待补充'}</td></tr>
+              <tr><th>线路与协议</th><td>{brand.routesAndProtocols.length > 0 ? brand.routesAndProtocols.join('、') : '待补充'}</td></tr>
+              <tr><th>客户端兼容</th><td>{brand.clients.length > 0 ? brand.clients.join('、') : '待补充'}</td></tr>
+              <tr><th>第三方订阅支持</th><td>{brand.thirdPartySubSupport === null ? '待补充' : brand.thirdPartySubSupport ? '支持' : '不支持'}</td></tr>
+              <tr><th>AI 服务支持</th><td>{brand.aiSupport ?? '待补充'}</td></tr>
+              <tr><th>流媒体支持</th><td>{brand.streamingSupport ?? '待补充'}</td></tr>
+              <tr><th>同时在线设备限制</th><td>{brand.deviceLimit ?? '待补充'}</td></tr>
+              <tr><th>退款与升级政策</th><td>{brand.refundAndUpgradePolicy ?? '待补充'}</td></tr>
+              <tr><th>数据来源</th><td>{brand.dataSource}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="astral-panel" style="padding: 24px;">
+        <h2 style="font-size: 1.25rem; margin-bottom: 12px;">历史变更记录</h2>
+        <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
+          {brand.history.map((h) => (
+            <li>
+              <span class="badge">{h.date}</span> {h.summary} <small style="color: var(--text-muted);">（来源：{h.source}）</small>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="astral-panel" style="padding: 24px;">
+        <h2 style="font-size: 1.2rem; margin-bottom: 10px;">相关选购指南</h2>
+        <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px;">
+          {relatedArticles.map((art) => (
+            <li><a href={`/articles/${art.slug}/`}>{art.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

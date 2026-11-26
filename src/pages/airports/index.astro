@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import { AIRPORTS, getDatabaseStats } from '../../data/airports';
+
+const stats = getDatabaseStats();
+---
+
+<BaseLayout
+  title="全部机场品牌档案库｜18家初始品牌资料与核验状态 - 星月机场"
+  description="星月机场品牌档案库汇总灵动云、暮光加速、飞V、梯子云、浪网、隐形人等18家机场品牌的独立档案、资料核验日期与套餐对比入口。"
+  canonical="https://xingyuejichang.blog/airports/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '全部机场品牌', url: '/airports/' },
+  ]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="chapter-3" />
+    <div class="container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px;">
+      <div class="chapter-header" style="margin-bottom: 4px;">
+        <span class="chapter-eyebrow">StarMoon Archives · 星际品牌档案库</span>
+        <h1>全部机场品牌档案库（{stats.totalBrands} 家）</h1>
+        <p style="max-width: 720px;">
+          所有品牌均读取同一数据源。当前已建档 {stats.totalBrands} 家初始品牌名录，已核验套餐 {stats.totalPlans} 档，最新核验日期 {stats.latestVerifiedDate}。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {AIRPORTS.map((brand) => (
+          <article class="astral-panel astral-panel-hover" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+                <span class="badge">{brand.rankLabel}</span>
+                <span class="badge badge-astral">优惠码：{brand.promoCodes[0]?.code ?? '待补充'}</span>
+              </div>
+              <h2 style="font-size: 1.25rem; margin-bottom: 4px;">
+                <a href={`/airports/${brand.slug}/`} style="color: #F1F4F9;">{brand.nameZh}</a>
+              </h2>
+              <div style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 10px;">
+                {brand.nameEn} · 别名：{brand.shortAliases.join(' / ')}
+              </div>
+              <ul style="list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; color: var(--text-secondary);">
+                <li>• 历史价格索引：<strong style="color: #F1F4F9;">{brand.historicalPriceRecordCount} 条</strong>（{brand.historicalPriceDate}）</li>
+                <li>• 优惠证据性质：<span style="color: #8FD6FF;">{brand.evidenceType}</span> · 核验：{brand.verifiedDate}</li>
+                <li>• 资料状态：<span style="color: var(--text-muted);">已导入总索引，单档套餐待补</span></li>
+              </ul>
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding-top: 12px; border-top: 1px solid rgba(198,205,216,0.12);">
+              <a href={`/airports/${brand.slug}/`} class="btn-silver" style="min-height: 36px; padding: 6px 12px; font-size: 0.84rem;">
+                查看档案
+              </a>
+              {brand.affUrl && (
+                <a href={brand.affUrl} rel="sponsored noopener noreferrer" target="_blank" class="btn-astral" style="min-height: 36px; padding: 6px 12px; font-size: 0.84rem;">
+                  注册入口 ↗
+                </a>
+              )}
+              <a href="/compare/" style="font-size: 0.82rem; margin-left: auto;">加入对比</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 960px) {
+    .grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 620px) {
+    .grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../../components/WorldBackdrop.astro';
+import SmartSelector from '../../../components/tools/SmartSelector.tsx';
+---
+
+<BaseLayout
+  title="智能机场选购助手｜按预算、设备与流量需求筛选 - 星月机场"
+  description="StarMoon Smart Selector 支持按月度预算、使用设备、流量需求、AI工具及流媒体需求筛选已核验机场品牌与套餐。"
+  canonical="https://xingyuejichang.blog/tools/selector/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '智能选购', url: '/tools/selector/' },
+  ]}
+>
+  <section class="world-chapter">
+    <WorldBackdrop chapter="chapter-2" />
+    <div class="container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
+      <div class="chapter-header" style="margin-bottom: 0;">
+        <span class="chapter-eyebrow">Chapter II · 星核引擎</span>
+        <h1>StarMoon 智能机场选购助手</h1>
+      </div>
+      <SmartSelector client:load />
+    </div>
+  </section>
+</BaseLayout>

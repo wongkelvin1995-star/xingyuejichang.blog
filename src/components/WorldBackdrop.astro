@@ -1,0 +1,108 @@
+---
+export interface Props {
+  chapter: 'prologue' | 'chapter-1' | 'chapter-2' | 'chapter-3' | 'chapter-4' | 'final-chapter';
+}
+
+const { chapter } = Astro.props;
+---
+<div class={`ambient-layer world-backdrop world-${chapter}`} aria-hidden="true">
+  {chapter === 'prologue' && (
+    <svg class="backdrop-svg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="giantMoon" cx="72%" cy="28%" r="36%">
+          <stop offset="0%" stop-color="#F1F4F9" stop-opacity="0.26" />
+          <stop offset="45%" stop-color="#42B9FF" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#05070D" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="orbitBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#42B9FF" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#51466E" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <circle cx="1040" cy="190" r="240" fill="url(#giantMoon)" />
+      <circle cx="1040" cy="190" r="145" fill="none" stroke="#C6CDD8" stroke-opacity="0.14" stroke-width="1" />
+      <ellipse cx="1040" cy="190" rx="280" ry="68" transform="rotate(-14 1040 190)" fill="none" stroke="url(#orbitBeam)" stroke-width="1.5" stroke-dasharray="10 6" />
+      <path d="M0 640 L120 560 L180 595 L290 480 L380 560 L490 500 L610 590 L760 470 L890 580 L1050 510 L1220 595 L1440 520 L1440 720 L0 720 Z" fill="#101727" fill-opacity="0.65" />
+    </svg>
+  )}
+
+  {chapter === 'chapter-1' && (
+    <svg class="backdrop-svg" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 420 H1440 M0 350 H1440" stroke="#243E65" stroke-opacity="0.22" stroke-width="1" />
+      <path d="M80 500 V240 H150 V500 M210 500 V180 H290 V500 M1120 500 V210 H1210 V500 M1260 500 V160 H1340 V500" fill="#101727" fill-opacity="0.45" />
+      <path d="M120 120 Q 720 40 1320 140" fill="none" stroke="#42B9FF" stroke-opacity="0.2" stroke-width="1.5" />
+    </svg>
+  )}
+
+  {chapter === 'chapter-2' && (
+    <svg class="backdrop-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+      <circle cx="720" cy="260" r="210" fill="none" stroke="#42B9FF" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="6 6" />
+      <circle cx="720" cy="260" r="140" fill="none" stroke="#C6CDD8" stroke-opacity="0.12" stroke-width="1" />
+      <polygon points="720,90 770,260 720,430 670,260" fill="#42B9FF" fill-opacity="0.04" stroke="#42B9FF" stroke-opacity="0.18" />
+    </svg>
+  )}
+
+  {chapter === 'chapter-3' && (
+    <svg class="backdrop-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#C6CDD8" stroke-opacity="0.1" fill="none">
+        <rect x="90" y="70" width="220" height="360" rx="6" />
+        <rect x="1130" y="90" width="220" height="340" rx="6" />
+        <line x1="90" y1="150" x2="310" y2="150" />
+        <line x1="1130" y1="180" x2="1350" y2="180" />
+      </g>
+    </svg>
+  )}
+
+  {chapter === 'chapter-4' && (
+    <svg class="backdrop-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+      <path d="M-40 340 C 320 140, 680 440, 1480 180" fill="none" stroke="#42B9FF" stroke-opacity="0.22" stroke-width="2" />
+      <path d="M-40 390 C 400 220, 820 480, 1480 240" fill="none" stroke="#51466E" stroke-opacity="0.32" stroke-width="2" />
+    </svg>
+  )}
+
+  {chapter === 'final-chapter' && (
+    <svg class="backdrop-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+      <path d="M0 440 L260 310 L510 410 L790 290 L1080 395 L1440 300 L1440 520 L0 520 Z" fill="#101727" fill-opacity="0.55" />
+    </svg>
+  )}
+</div>
+
+<style>
+  .world-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .backdrop-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .world-prologue {
+    background: radial-gradient(circle at 75% 22%, rgba(36, 62, 101, 0.25), transparent 55%);
+  }
+
+  .world-chapter-1 {
+    background: linear-gradient(180deg, rgba(5, 7, 13, 0.12) 0%, rgba(16, 23, 39, 0.28) 50%, rgba(5, 7, 13, 0.16) 100%);
+  }
+
+  .world-chapter-2 {
+    background: radial-gradient(circle at 50% 45%, rgba(44, 230, 168, 0.08), transparent 60%);
+  }
+
+  .world-chapter-3 {
+    background: radial-gradient(circle at 20% 30%, rgba(81, 70, 110, 0.18), transparent 55%);
+  }
+
+  .world-chapter-4 {
+    background: radial-gradient(circle at 80% 40%, rgba(36, 62, 101, 0.22), transparent 55%);
+  }
+
+  .world-final-chapter {
+    background: linear-gradient(180deg, transparent 0%, rgba(5, 7, 13, 0.48) 100%);
+  }
+</style>
