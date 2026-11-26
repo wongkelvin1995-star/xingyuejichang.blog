@@ -1,46 +1,473 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import WorldBackdrop from '../../../components/WorldBackdrop.astro';
+import TrafficBudgetCalculator from '../../../components/tools/TrafficBudgetCalculator.tsx';
+import PreBuyChecklist20 from '../../../components/tools/PreBuyChecklist20.tsx';
+import { AIRPORTS, getDatabaseStats } from '../../../data/airports';
+import { BEGINNER_GUIDES } from '../../../data/beginnerGuides';
+import { ARTICLES } from '../../../data/articles';
+import {
+  AIRPORT_CONCEPTS,
+  BEGINNER_FAQS_25,
+  CLIENT_PLATFORMS,
+  EIGHT_STEPS,
+  LEARNING_ROUTES,
+  TRAFFIC_SCENARIOS,
+  TROUBLESHOOTING_TOPICS,
+} from '../../../data/beginnerData';
+import { SITE_CONFIG } from '../../../data/site';
+
+const stats = getDatabaseStats();
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: BEGINNER_FAQS_25.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a,
+    },
+  })),
+};
+
+const guideArticleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '2027机场新手入门与购买指南｜机场选择、Clash订阅、客户端配置与使用教程',
+  description:
+    '星月机场新手指南，提供机场基础知识、2027机场选购建议、套餐价格与流量分析、Clash订阅、Windows、macOS、Android及iOS客户端教程，并整理网络连接问题、购买风险及新手常见问题。',
+  datePublished: '2026-11-26',
+  dateModified: '2026-11-26',
+  author: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.author.name,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.nameZh,
+  },
+  mainEntityOfPage: 'https://xingyuejichang.blog/guides/buying/',
+};
 ---
 
 <BaseLayout
-  title="机场购买指南｜新手下单前必看流程、周期选择与避坑清单 - 星月机场"
-  description="完整机场购买指南：从需求评估、月付试错、优惠码核验、付款周期选择到购后首周实测，帮助新手安全购买合适机场。"
+  title="2027机场新手指南 - 机场购买、Clash订阅及客户端使用教程｜星月机场"
+  description="星月机场新手指南，提供机场基础知识、2027机场选购建议、套餐价格与流量分析、Clash订阅、Windows、macOS、Android及iOS客户端教程，并整理网络连接问题、购买风险及新手常见问题。"
   canonical="https://xingyuejichang.blog/guides/buying/"
+  ogType="article"
+  publishedTime="2026-11-26"
+  modifiedTime="2026-11-26"
   breadcrumbs={[
     { name: '首页', url: '/' },
-    { name: '机场购买指南', url: '/guides/buying/' },
+    { name: '新手指南中心', url: '/guides/buying/' },
   ]}
+  extraJsonLd={[guideArticleJsonLd, faqJsonLd]}
 >
+  <div id="beginner-progress" class="reading-progress-bar" aria-hidden="true"></div>
+
   <section class="world-chapter">
     <WorldBackdrop chapter="final-chapter" />
-    <div class="container reading-container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
-      <div class="chapter-header" style="margin-bottom: 0;">
-        <span class="chapter-eyebrow">Final Chapter · 新手与购买中心</span>
-        <h1>2027 机场购买指南：从选型到实测全流程</h1>
-      </div>
-
-      <article class="astral-panel prose" style="padding: 28px;">
-        <h2>第一步：评估真实流量与设备数量</h2>
-        <p>
-          文字办公与 AI 对话用户每月 50–150GB 即可；经常观看 4K 视频建议 300GB 起步。同时统计手机、电脑、平板是否会在不同网络下同时在线，核对服务商的并发限制。
-        </p>
-
-        <h2>第二步：首单坚持月付，拒绝盲目年付</h2>
-        <p>
-          无论宣传多吸引人，首次接触某家机场都应优先购买 1 个月周期，在本地宽带与移动网络下实测晚高峰一周以上。
-        </p>
-
-        <h2>第三步：核对优惠码与倍率条款</h2>
-        <p>
-          下单前使用 <a href="/tools/calculator/">StarMoon 性价比计算器</a> 确认折后每 GB 真实单价，并查看是否支持通用订阅与工单售后。
-        </p>
-
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px;">
-          <a href="/articles/twelve-checks-before-buying/" class="btn-astral" style="min-height: 38px;">购买前必确认的 12 项信息</a>
-          <a href="/tools/selector/" class="btn-silver" style="min-height: 38px;">启动智能选购助手</a>
+    <div class="container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 32px;">
+      <!-- Hero 首屏 -->
+      <header class="astral-panel" style="padding: 28px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <span class="badge badge-astral">STARMOON BEGINNER MAX — Your First Journey Beyond the Stars</span>
+          <span class="badge">资料核验日期：{SITE_CONFIG.lastUpdated}</span>
         </div>
-      </article>
+        <h1>2027机场新手入门与购买指南｜机场选择、Clash订阅、客户端配置与使用教程</h1>
+        <p style="font-size: 1.05rem; color: var(--text-starlight); font-weight: 600; margin-bottom: 10px;">
+          从第一次认识机场，到独立选择适合自己的网络服务。
+        </p>
+        <p style="max-width: 880px;">
+          本指南面向初次接触跨境网络代理工具的中文用户，系统整理了机场的基本概念、与传统 VPN 的差异、套餐价格结构与流量计算方法、各主流操作系统（Windows、macOS、Android、iOS、Linux 及路由器）客户端配置步骤，以及下单前必须核对的消费风险与售后边界。当前页面所引用的品牌索引、优惠码与工具规则均基于 {stats.latestVerifiedDate} 实际核验记录编写；2027 年度选购框架仅作方法论参考，绝不将未来的价格变动或服务表现描述为既成事实。
+        </p>
+
+        <!-- 知识分类导航 -->
+        <nav aria-label="新手知识分类导航" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;">
+          <a href="#routes" class="btn-silver" style="min-height: 36px; font-size: 0.84rem;">学习路线</a>
+          <a href="#process" class="btn-silver" style="min-height: 36px; font-size: 0.84rem;">八步流程</a>
+          <a href="#basics" class="btn-silver" style="min-height: 36px; font-size: 0.84rem;">基础术语</a>
+          <a href="#brands" class="btn-silver" style="min-height: 36px; font-size: 0.84rem;">新手机场参考</a>
+          <a href="#traffic-calculator" class="btn-silver" style="min-height: 36px; font-size: 0.84rem;">流量与预算计算</a>
+          <a href="#clients" class="btn-silver" style="min-height: 36px; font-size: 0.84rem;">全平台客户端</a>
+          <a href="#clash" class="btn-silver" style="min-height: 36px; font-size: 0.84rem;">Clash 与订阅</a>
+          <a href="#troubleshooting" class="btn-silver" style="min-height: 36px; font-size: 0.84rem;">故障排查</a>
+          <a href="#checklist-20" class="btn-silver" style="min-height: 36px; font-size: 0.84rem;">20项确认清单</a>
+          <a href="#faq" class="btn-silver" style="min-height: 36px; font-size: 0.84rem;">25项FAQ</a>
+        </nav>
+      </header>
+
+      <!-- 新手学习路线系统 (4 入口) -->
+      <section id="routes">
+        <div class="chapter-header" style="margin-bottom: 16px;">
+          <span class="chapter-eyebrow">Beginner Learning Routes</span>
+          <h2>按您当前所处阶段，选择对应学习入口</h2>
+        </div>
+        <div class="grid-4">
+          {LEARNING_ROUTES.map((r) => (
+            <a href={r.href} class="astral-panel astral-panel-hover" style="padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+              <div>
+                <h3 style="color: #F1F4F9; margin-bottom: 8px;">{r.title}</h3>
+                <p style="font-size: 0.88rem; margin: 0;">{r.desc}</p>
+              </div>
+              <span style="font-size: 0.84rem; color: var(--accent-astral); font-weight: 600;">{r.cta} →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- 新手购买与使用全流程 (8 步骤) -->
+      <section id="process" class="astral-panel" style="padding: 26px;">
+        <div class="chapter-header" style="margin-bottom: 18px;">
+          <span class="chapter-eyebrow">Eight-Step Journey</span>
+          <h2>新手购买与使用机场完整八步流程</h2>
+          <p style="margin: 0;">
+            坚持理性消费原则：首次购买任何品牌，优先选择月付或短期小额套餐实测本地网络，拒绝未实测前盲目年付。
+          </p>
+        </div>
+        <div class="grid-2">
+          {EIGHT_STEPS.map((s) => (
+            <div style="padding: 16px; border-radius: 10px; border: 1px solid rgba(198,205,216,0.16); background: rgba(5,7,13,0.58); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+              <div>
+                <span class="badge badge-astral" style="margin-bottom: 8px;">{s.step}</span>
+                <h3 style="margin-bottom: 6px;">{s.title}</h3>
+                <p style="font-size: 0.88rem; margin: 0;">{s.detail}</p>
+              </div>
+              <a href={s.linkHref} style="font-size: 0.84rem; font-weight: 600;">{s.linkLabel} →</a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- 机场基础知识专区 (12 项) -->
+      <section id="basics" class="astral-panel" style="padding: 26px;">
+        <div class="chapter-header" style="margin-bottom: 18px;">
+          <span class="chapter-eyebrow">Core Concepts</span>
+          <h2>机场基础知识与核心术语通俗解析</h2>
+          <p style="margin: 0;">
+            以下解释仅用于帮助新手理解行业术语与工作原理，不代表任何线路名称或协议具备绝对安全、永不掉线或绝对高速的保证。
+          </p>
+        </div>
+        <div class="grid-3">
+          {AIRPORT_CONCEPTS.map((c) => (
+            <article style="padding: 16px; border-radius: 10px; border: 1px solid rgba(198,205,216,0.15); background: rgba(5,7,13,0.56);">
+              <h3 style="font-size: 1.04rem; color: #8FD6FF; margin-bottom: 6px;">{c.term}</h3>
+              <p style="font-size: 0.86rem; margin: 0;">{c.desc}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 新手机场品牌推荐 (严格读取现有数据库，不虚构数据) -->
+      <section id="brands" class="astral-panel" style="padding: 26px;">
+        <div class="chapter-header" style="margin-bottom: 14px;">
+          <span class="chapter-eyebrow">Verified Brand Index</span>
+          <h2>新手机场品牌档案与现有资料参考（按原榜单排序）</h2>
+        </div>
+        <div class="badge badge-warning" style="display: flex; border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; white-space: normal;">
+          <div>
+            <strong>资料诚实披露（核验日期 {stats.latestVerifiedDate}）：</strong>
+            新手选型应重点依据“短期月付灵活性、客户端支持度与预算适配度”。目前站点已导入《18家品牌资料总索引》全部品牌的排名顺序、优惠码、官网推广入口与历史价格索引数（共 {stats.totalHistoricalRecords} 条）；因单品牌独立详情 MD 档案尚待补充，各档具体金额、流量额度、设备限制与第三方订阅政策以“待导入”如实标注，绝不虚构新手评分或解锁保证。
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="astral-table">
+            <thead>
+              <tr>
+                <th>排名</th>
+                <th>品牌名称</th>
+                <th>优惠码</th>
+                <th>历史价格索引</th>
+                <th>套餐 / 流量 / 设备</th>
+                <th>操作与入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              {AIRPORTS.map((b) => (
+                <tr>
+                  <td><span class="badge badge-astral">{b.rankLabel}</span></td>
+                  <td>
+                    <strong style="color: #F1F4F9;">{b.nameZh}</strong>
+                    <div style="font-size: 0.78rem; color: var(--text-muted);">{b.nameEn}</div>
+                  </td>
+                  <td><code>{b.promoCodes[0]?.code ?? '-'}</code></td>
+                  <td>{b.historicalPriceRecordCount} 条（{b.historicalPriceDate}）</td>
+                  <td style="font-size: 0.82rem; color: var(--text-muted);">
+                    {b.plans.length > 0 ? `${b.plans.length} 档已核验` : '单档价格/流量/设备待导入详情 MD'}
+                  </td>
+                  <td style="white-space: nowrap;">
+                    <a href={`/airports/${b.slug}/`}>档案</a>
+                    {b.affUrl && (
+                      <>
+                        {' · '}
+                        <a href={b.affUrl} rel="sponsored noopener noreferrer" target="_blank">官网注册 ↗</a>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 新手流量需求分析 (11 个场景) + 智能流量预算计算器 -->
+      <section id="traffic-calculator" style="display: flex; flex-direction: column; gap: 22px;">
+        <div class="astral-panel" style="padding: 26px;">
+          <div class="chapter-header" style="margin-bottom: 14px;">
+            <span class="chapter-eyebrow">Traffic Demand Analysis</span>
+            <h2>新手流量需求分析：不同使用场景参考消耗</h2>
+            <p style="margin: 0;">
+              任何固定流量数字（如 50GB、150GB 或 300GB）都不适用于所有用户。以下为依据使用时长、视频码率与文件大小的理论估算范围，实际扣除还需乘以节点倍率并与后台账单核对。
+            </p>
+          </div>
+          <div class="table-scroll">
+            <table class="astral-table">
+              <thead>
+                <tr>
+                  <th>使用场景</th>
+                  <th>理论参考消耗</th>
+                  <th>估算依据与注意事项</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TRAFFIC_SCENARIOS.map((item) => (
+                  <tr>
+                    <td><strong style="color: #F1F4F9;">{item.scene}</strong></td>
+                    <td><span class="badge">{item.estimate}</span></td>
+                    <td>{item.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <TrafficBudgetCalculator client:visible />
+      </section>
+
+      <!-- 全平台客户端使用指南 (6 大平台) -->
+      <section id="clients" class="astral-panel" style="padding: 26px;">
+        <div class="chapter-header" style="margin-bottom: 18px;">
+          <span class="chapter-eyebrow">Multi-Platform Client Guides</span>
+          <h2>全平台客户端使用指南（官方核验渠道）</h2>
+          <p style="margin: 0;">
+            所有软件均指引至对应开源项目官方 GitHub Release 或正规应用商店，请勿下载来历不明的安装包，也不要关闭必要的系统安全防护。
+          </p>
+        </div>
+        <div class="grid-3">
+          {CLIENT_PLATFORMS.map((p) => (
+            <article style="padding: 18px; border-radius: 10px; border: 1px solid rgba(198,205,216,0.16); background: rgba(5,7,13,0.58); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+              <div>
+                <h3 style="color: #F1F4F9; margin-bottom: 6px;">{p.name}</h3>
+                <div style="font-size: 0.8rem; color: #8FD6FF; margin-bottom: 8px;">常见客户端：{p.clients}</div>
+                <p style="font-size: 0.86rem; margin: 0;">{p.summary}</p>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href={p.guideUrl} class="btn-silver" style="min-height: 36px; padding: 6px 12px; font-size: 0.82rem;">阅读教程</a>
+                <a href={p.officialUrl} target="_blank" rel="noopener noreferrer" style="font-size: 0.82rem; align-self: center;">官方下载页 ↗</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Clash 与订阅知识专区 -->
+      <section id="clash" class="astral-panel prose" style="padding: 26px;">
+        <div class="chapter-header" style="margin-bottom: 14px;">
+          <span class="chapter-eyebrow">Clash &amp; Subscription Center</span>
+          <h2>Clash 与订阅链接核心知识专区</h2>
+        </div>
+        <p>
+          <strong>Clash 与兼容客户端基础：</strong>原版 Clash 停止维护后，社区主流客户端（如 Clash Verge Rev、Mihomo Party、Clash Meta for Android）均采用兼容度更高的 Mihomo 内核，支持基于域名、IP 段与 GeoIP 的精细分流。
+        </p>
+        <p>
+          <strong>官方客户端与第三方客户端的区别：</strong>部分机场提供登录即可使用的官方封装客户端，降低新手导入门槛；而第三方开源通用客户端则允许您自由管理多条订阅与自定义规则。请注意，<strong>不同机场未必都支持第三方订阅</strong>，不能将个别品牌的订阅政策套用到全部品牌，下单前务必核对品牌档案中的兼容性说明。
+        </p>
+        <p>
+          <strong>订阅导入、更新与规则模式：</strong>从面板复制订阅 URL 导入客户端后，日常请始终保持在 <strong>Rule（规则模式）</strong>，仅在排查特定站点分流遗漏时临时切换至 Global（全局模式）。若遇到订阅更新失败，常见原因为本地已开启代理导致拉取订阅域名超时，或订阅链接因安全重置而失效。任何情况下都禁止公开展示或转发您的私人订阅链接与账户凭证。
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
+          <a href="/beginner/clash/" class="btn-astral" style="min-height: 38px;">阅读 Clash 完整导入教程</a>
+          <a href="/guides/subscription/" class="btn-silver" style="min-height: 38px;">前往订阅知识中心</a>
+        </div>
+      </section>
+
+      <!-- 新手网络故障排查中心 (15 项) -->
+      <section id="troubleshooting" class="astral-panel" style="padding: 26px;">
+        <div class="chapter-header" style="margin-bottom: 16px;">
+          <span class="chapter-eyebrow">Troubleshooting Center</span>
+          <h2>新手网络故障排查中心（15 类常见问题）</h2>
+          <p style="margin: 0;">
+            网络连通性受本地宽带、系统环境与上游节点状态共同影响，以下提供基础诊断方向，无法确认根因时不保证单一操作必定解决全部环境下的问题。
+          </p>
+        </div>
+        <div class="grid-3">
+          {TROUBLESHOOTING_TOPICS.map((t) => (
+            <article style="padding: 15px; border-radius: 10px; border: 1px solid rgba(198,205,216,0.15); background: rgba(5,7,13,0.56);">
+              <h3 style="font-size: 0.98rem; color: #F1F4F9; margin-bottom: 6px;">{t.title}</h3>
+              <p style="font-size: 0.83rem; margin-bottom: 6px;"><strong style="color: #8FD6FF;">常见原因：</strong>{t.cause}</p>
+              <p style="font-size: 0.83rem; margin: 0;"><strong style="color: #2CE6A8;">排查建议：</strong>{t.action}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- 购买前 20 项确认清单 -->
+      <section id="checklist-20">
+        <PreBuyChecklist20 client:visible />
+      </section>
+
+      <!-- 30 篇新手与进阶专题索引 (复用已有 + 新增 /beginner/* 路由，避免重复) -->
+      <section class="astral-panel" style="padding: 26px;">
+        <div class="chapter-header" style="margin-bottom: 16px;">
+          <span class="chapter-eyebrow">Beginner &amp; SEO Knowledge Matrix</span>
+          <h2>新手专题文章与深度教程索引</h2>
+          <p style="margin: 0;">
+            整合 11 篇新手专项路由教程与全站 30 篇原创深度专题，按阅读意图清晰分类，避免重复造页。
+          </p>
+        </div>
+
+        <h3 style="margin-bottom: 10px; color: #8FD6FF;">新手核心教程专栏（/beginner/）</h3>
+        <div class="grid-3" style="margin-bottom: 22px;">
+          {BEGINNER_GUIDES.map((g) => (
+            <a href={`/beginner/${g.slug}/`} class="astral-panel-hover" style="display: block; padding: 14px; border-radius: 8px; border: 1px solid rgba(198,205,216,0.16); background: rgba(5,7,13,0.58);">
+              <span class="badge" style="margin-bottom: 6px;">{g.category}</span>
+              <div style="font-weight: 600; color: #F1F4F9; font-size: 0.94rem;">{g.title}</div>
+            </a>
+          ))}
+        </div>
+
+        <h3 style="margin-bottom: 10px; color: #8FD6FF;">延伸选购与技术专题（/articles/）</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          {ARTICLES.slice(0, 19).map((a) => (
+            <a href={`/articles/${a.slug}/`} class="badge" style="padding: 6px 12px; font-size: 0.82rem;">{a.title}</a>
+          ))}
+          <a href="/reviews/" class="badge badge-astral" style="padding: 6px 12px;">查看全部 {ARTICLES.length} 篇深度专题 →</a>
+        </div>
+      </section>
+
+      <!-- 25 项新手常见问题 FAQ -->
+      <section id="faq" class="astral-panel" style="padding: 26px;">
+        <div class="chapter-header" style="margin-bottom: 16px;">
+          <span class="chapter-eyebrow">Beginner FAQ · 25 Questions</span>
+          <h2>新手常见问题完整解答（25 项）</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          {BEGINNER_FAQS_25.map((f) => (
+            <details class="faq-item">
+              <summary class="faq-summary">{f.q}</summary>
+              <div class="faq-body">
+                <p style="margin: 0;">{f.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .reading-progress-bar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 65;
+    background: linear-gradient(90deg, #42B9FF, #2CE6A8);
+    transition: width 0.1s linear;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .faq-item {
+    border: 1px solid rgba(198, 205, 216, 0.18);
+    border-radius: var(--radius-sm);
+    background: rgba(5, 7, 13, 0.62);
+  }
+
+  .faq-item[open] {
+    border-color: rgba(66, 185, 255, 0.5);
+  }
+
+  .faq-summary {
+    padding: 13px 16px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-starlight);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+  }
+
+  .faq-summary::after {
+    content: '+';
+    color: var(--accent-astral);
+    font-size: 1.15rem;
+  }
+
+  .faq-item[open] .faq-summary::after {
+    content: '−';
+  }
+
+  .faq-body {
+    padding: 0 16px 15px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 1024px) {
+    .grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .grid-4,
+    .grid-3,
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const bar = document.getElementById('beginner-progress');
+  if (bar) {
+    window.addEventListener(
+      'scroll',
+      () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        bar.style.width = `${pct}%`;
+      },
+      { passive: true }
+    );
+  }
+</script>

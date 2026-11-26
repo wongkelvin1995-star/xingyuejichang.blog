@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { AIRPORTS } from '../data/airports';
 import { ARTICLES } from '../data/articles';
+import { BEGINNER_GUIDES } from '../data/beginnerGuides';
 import { RECOMMEND_TOPICS } from '../data/recommendPages';
 import { SITE_CONFIG } from '../data/site';
 
@@ -26,6 +27,7 @@ export const GET: APIRoute = () => {
   const urls = [
     ...staticPaths.map((p) => ({ loc: `${base}${p}`, lastmod: SITE_CONFIG.lastUpdated })),
     ...RECOMMEND_TOPICS.map((t) => ({ loc: `${base}/recommend/${t.slug}/`, lastmod: SITE_CONFIG.lastUpdated })),
+    ...BEGINNER_GUIDES.map((g) => ({ loc: `${base}/beginner/${g.slug}/`, lastmod: g.updatedAt })),
     ...AIRPORTS.map((b) => ({ loc: `${base}/airports/${b.slug}/`, lastmod: b.verifiedDate })),
     ...ARTICLES.map((a) => ({ loc: `${base}/articles/${a.slug}/`, lastmod: a.updatedAt })),
   ];

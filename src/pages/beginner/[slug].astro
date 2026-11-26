@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldBackdrop from '../../components/WorldBackdrop.astro';
+import { BEGINNER_GUIDES } from '../../data/beginnerGuides';
+import { SITE_CONFIG } from '../../data/site';
+
+export function getStaticPaths() {
+  return BEGINNER_GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.metaDescription,
+  datePublished: guide.updatedAt,
+  dateModified: guide.updatedAt,
+  author: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.author.name,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.nameZh,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_CONFIG.url}/favicon.svg`,
+    },
+  },
+  image: `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`,
+  mainEntityOfPage: `${SITE_CONFIG.url}/beginner/${guide.slug}/`,
+};
+---
+
+<BaseLayout
+  title={guide.metaTitle}
+  description={guide.metaDescription}
+  canonical={`https://xingyuejichang.blog/beginner/${guide.slug}/`}
+  ogType="article"
+  publishedTime={guide.updatedAt}
+  modifiedTime={guide.updatedAt}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '新手指南中心', url: '/guides/buying/' },
+    { name: guide.title, url: `/beginner/${guide.slug}/` },
+  ]}
+  extraJsonLd={articleJsonLd}
+>
+  <div id="reading-progress" class="reading-progress-bar" aria-hidden="true"></div>
+
+  <section class="world-chapter">
+    <WorldBackdrop chapter="final-chapter" />
+    <div class="container reading-container" style="position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px;">
+      <article class="astral-panel prose" style="padding: 28px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px;">
+          <span class="badge badge-astral">StarMoon Beginner MAX · {guide.category}</span>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">核验更新：{guide.updatedAt}</span>
+        </div>
+
+        <h1>{guide.title}</h1>
+        <p style="font-size: 1rem; color: var(--text-starlight);">{guide.summary}</p>
+
+        <div style="padding: 14px 16px; border-radius: 8px; background: rgba(5,7,13,0.62); border: 1px solid rgba(198,205,216,0.18); margin-bottom: 20px;">
+          <strong style="color: #8FD6FF;">本文阅读目录</strong>
+          <ul style="margin: 8px 0 0; padding-left: 18px;">
+            {guide.toc.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+
+        {guide.sections.map((sec) => (
+          <section style="margin-top: 22px;">
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+          </section>
+        ))}
+
+        {guide.officialLinks && guide.officialLinks.length > 0 && (
+          <section style="margin-top: 22px; padding: 16px; border-radius: 8px; background: rgba(66,185,255,0.08); border: 1px solid rgba(66,185,255,0.3);">
+            <h2 style="font-size: 1.1rem; margin-bottom: 8px;">官方核验下载与文档入口</h2>
+            <ul style="margin: 0; padding-left: 18px;">
+              {guide.officialLinks.map((lnk) => (
+                <li>
+                  <a href={lnk.url} target="_blank" rel="noopener noreferrer">{lnk.label} ↗</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <hr style="border: 0; border-top: 1px solid rgba(198,205,216,0.16); margin-block: 24px;" />
+
+        <h2>资料来源</h2>
+        <ul>
+          {guide.sources.map((s) => <li>{s}</li>)}
+        </ul>
+
+        {guide.faqs.length > 0 && (
+          <section style="margin-top: 22px;">
+            <h2>常见问题解答</h2>
+            {guide.faqs.map((f) => (
+              <div style="margin-bottom: 12px;">
+                <strong style="color: #F1F4F9;">Q：{f.q}</strong>
+                <p style="margin-top: 4px;">A：{f.a}</p>
+              </div>
+            ))}
+          </section>
+        )}
+      </article>
+
+      <div class="astral-panel" style="padding: 22px;">
+        <h2 style="font-size: 1.15rem; margin-bottom: 10px;">相关阅读与工具入口</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          {guide.relatedLinks.map((r) => (
+            <a href={r.href} class="btn-silver" style="min-height: 38px; font-size: 0.86rem;">{r.label}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .reading-progress-bar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    height: 3px;
+    width: 0%;
+    z-index: 65;
+    background: linear-gradient(90deg, #42B9FF, #2CE6A8);
+    transition: width 0.1s linear;
+  }
+</style>
+
+<script>
+  const bar = document.getElementById('reading-progress');
+  if (bar) {
+    window.addEventListener(
+      'scroll',
+      () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        bar.style.width = `${pct}%`;
+      },
+      { passive: true }
+    );
+  }
+</script>
